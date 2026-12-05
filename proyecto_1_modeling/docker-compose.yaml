@@ -1,0 +1,15 @@
+services:
+  postgres_dw:
+    image: postgres:16
+    container_name: dataco_postgres_dw
+    environment:
+      POSTGRES_USER: dataco_admin
+      POSTGRES_PASSWORD: dataco_pass_2026
+      POSTGRES_DB: dataco_dw
+    ports:
+      - "5433:5432"
+    volumes:
+      - dataco_pgdata:/var/lib/postgresql/data
+
+volumes:
+  dataco_pgdata:
